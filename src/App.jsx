@@ -1,107 +1,61 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Nav } from './Components/Nav';
 import { Home } from './Pages/Home';
 import { About } from './Pages/About';
 import { Projects } from './Pages/Projects';
 import { Contact } from './Pages/Contact';
-import ServerScene from './Components/ServerScene';
+import { HeroMotion } from './Components/HeroMotion';
 
-// Matrix rain canvas
-function MatrixCanvas() {
-  const ref = useRef(null);
+// Three.js + GSAP are only needed for the hero visual; load them after first paint.
+const ServerScene = lazy(() => import('./Components/ServerScene'));
 
+// Skip the WebGL hero on small screens and Save-Data connections; the CSS backdrop stands alone.
+// Mount it after first paint (idle) so it never competes with initial render.
+function useShowScene() {
+  const [show, setShow] = useState(false);
   useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    const resize = () => {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const chars = '01';
-    const fontSize = 14;
-    let columns = Math.floor(canvas.width / fontSize);
-    let drops   = Array(columns).fill(1);
-
-    const draw = () => {
-      ctx.fillStyle = 'rgba(0,0,0,0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#dc2626';
-      ctx.font = `${fontSize}px monospace`;
-      ctx.globalAlpha = 0.35;
-
-      for (let i = 0; i < drops.length; i++) {
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    const id = setInterval(draw, 50);
-    const onResize = () => {
-      resize();
-      columns = Math.floor(canvas.width / fontSize);
-      drops   = Array(columns).fill(1);
-    };
-    window.addEventListener('resize', onResize);
-
-    return () => {
-      clearInterval(id);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('resize', onResize);
-    };
+    const wide = window.matchMedia('(min-width: 640px)').matches;
+    const saveData = navigator.connection?.saveData === true;
+    if (!wide || saveData) return;
+    const ric = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 200));
+    const cancel = window.cancelIdleCallback ?? clearTimeout;
+    const id = ric(() => setShow(true));
+    return () => cancel(id);
   }, []);
-
-  return (
-    <canvas
-      ref={ref}
-      className="fixed inset-0 w-full h-full pointer-events-none"
-      style={{ zIndex: 0 }}
-    />
-  );
+  return show;
 }
 
 export default function Portfolio() {
-  const scrollRef = useRef(null);
-
+  const showScene = useShowScene();
   return (
-    <div ref={scrollRef} className="bg-black text-white">
-      {/* Layer 0: matrix rain */}
-      <MatrixCanvas />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-ink text-fg">
+        <HeroMotion />
+        <div className="backdrop-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden="true" />
+        <div className="backdrop-glow pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden="true" />
 
-      {/* Layer 1: 3D server (Three.js) */}
-      <ServerScene containerRef={scrollRef} />
+        <Nav />
 
-      {/* Dark gradient overlay so text is readable over the 3D scene */}
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          zIndex: 2,
-          background: 'radial-gradient(ellipse at 70% 50%, transparent 30%, rgba(0,0,0,0.7) 100%)',
-        }}
-      />
+        <main className="relative">
+          <Home
+            visual={
+              showScene && (
+                <Suspense fallback={null}>
+                  <ServerScene />
+                </Suspense>
+              )
+            }
+          />
+          <About />
+          <Projects />
+          <Contact />
+        </main>
 
-      {/* Layer 3+: UI */}
-      <Nav />
-
-      <main style={{ position: 'relative', zIndex: 10 }}>
-        <Home />
-        <About />
-        <Projects />
-        <Contact />
-      </main>
-
-      <footer
-        className="relative border-t border-white/10 py-8 text-center text-gray-600 text-xs font-mono"
-        style={{ zIndex: 10 }}
-      >
-        © 2025 Vitor Zezere · Built with React, Three.js & GSAP
-      </footer>
-    </div>
+        <footer className="relative border-t border-line py-8 text-center font-mono text-xs text-dim">
+          © {new Date().getFullYear()} Vitor Zezere · Built with React, Three.js &amp; GSAP
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,110 +1,68 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
-import { Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { Reveal } from '../Components/Reveal';
+import { SectionHeading } from '../Components/SectionHeading';
+
+const links = [
+  { icon: Github, label: 'GitHub', sub: 'rotiV3', href: 'https://github.com/rotiV3', external: true },
+  { icon: Linkedin, label: 'LinkedIn', sub: 'vitor-zezere', href: 'https://linkedin.com/in/vitor-zezere', external: true },
+  { icon: Mail, label: 'Email', sub: 'vitor.zezere@gmail.com', href: 'mailto:vitor.zezere@gmail.com', external: false },
+];
 
 export function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
-
-  const links = [
-    { icon: Github,   label: 'GitHub',   sub: 'rotiV3',              href: 'https://github.com/rotiV3' },
-    { icon: Linkedin, label: 'LinkedIn', sub: 'vitor-zezere',         href: 'https://linkedin.com/in/vitor-zezere' },
-    { icon: Mail,     label: 'Email',    sub: 'vitor.zezere@gmail.com', href: 'mailto:vitor.zezere@gmail.com' },
-  ];
-
   return (
-    <section
-      id="contact"
-      className="relative min-h-screen flex items-center justify-center text-white py-24 px-6"
-      style={{ zIndex: 10 }}
-    >
-      <div ref={ref} className="max-w-3xl w-full mx-auto">
-        <motion.p
-          className="text-red-500 uppercase tracking-[0.3em] text-xs mb-3 font-mono text-center"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-        >
-          — Side panel open —
-        </motion.p>
+    <section id="contact" className="section-visibility relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading
+          index="03"
+          label="— Side panel open —"
+          title="Get In Touch"
+          intro="I'm always open to new opportunities and collaborations. Let's build something amazing."
+        />
 
-        <motion.h2
-          className="text-5xl md:text-6xl font-black text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.1 }}
-        >
-          Get In <span className="text-red-600">Touch</span>
-        </motion.h2>
-
-        {/* Terminal-style card */}
-        <motion.div
-          className="bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-2xl mb-8"
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          {/* Terminal header */}
-          <div className="bg-white/5 border-b border-white/10 px-5 py-3 flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-500" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-            <div className="w-3 h-3 rounded-full bg-green-500" />
-            <Terminal size={12} className="ml-3 text-white/30" />
-            <span className="text-white/30 text-xs font-mono ml-1">contact.sh</span>
-          </div>
-
-          <div className="p-8">
-            <div className="font-mono text-sm text-gray-400 mb-6 leading-relaxed">
-              <span className="text-red-500">root@vitor-vz</span>
-              <span className="text-white/30">:~$ </span>
-              <span className="text-white">./reach-out.sh</span>
-              <br />
-              <span className="text-green-400">[INFO]</span> I'm always open to new opportunities
-              <br />
-              and collaborations. Let's build something amazing.
-            </div>
-
-            <div className="grid gap-4">
-              {links.map(({ icon: Icon, label, sub, href }, i) => (
-                <motion.a
-                  key={label}
+        <div className="grid gap-6 lg:grid-cols-5">
+          <ul className="grid gap-3 lg:col-span-3">
+            {links.map(({ icon: Icon, label, sub, href, external }, i) => (
+              <Reveal as="li" key={label} delay={i * 0.07}>
+                <a
                   href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel="noreferrer"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                  className="group flex items-center gap-4 p-4 rounded-xl border border-white/5
-                    hover:border-red-500/40 hover:bg-red-500/5 transition-all duration-300"
+                  {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors duration-300 hover:border-accent/50 hover:bg-surface-2"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-white/5 group-hover:bg-red-500/20 flex items-center justify-center transition-colors duration-300">
-                    <Icon size={18} className="text-red-500" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-white font-semibold text-sm">{label}</div>
-                    <div className="text-gray-500 text-xs font-mono truncate">{sub}</div>
-                  </div>
-                  <span className="text-white/20 group-hover:text-red-500 transition-colors duration-300 text-lg">→</span>
-                </motion.a>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-ink/50 text-accent">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-fg">{label}</span>
+                    <span className="block truncate font-mono text-xs text-muted">{sub}</span>
+                  </span>
+                  <ArrowUpRight
+                    size={18}
+                    aria-hidden="true"
+                    className="text-dim transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                  />
+                </a>
+              </Reveal>
+            ))}
+          </ul>
 
-        {/* CTA */}
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.7 }}
-        >
-          <a
-            href="mailto:vitor.zezere@gmail.com"
-            className="inline-block bg-red-600 hover:bg-red-700 text-white px-10 py-3.5 rounded-full font-semibold
-              transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(220,38,38,0.45)]"
+          <Reveal
+            delay={0.15}
+            className="flex flex-col justify-between rounded-2xl border border-accent/25 bg-accent/[0.04] p-7 lg:col-span-2"
           >
-            Send me an email
-          </a>
-        </motion.div>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Reach out</p>
+              <p className="mt-3 leading-relaxed text-fg/85">
+                I'm always open to new opportunities and collaborations.
+              </p>
+            </div>
+            <a
+              href="mailto:vitor.zezere@gmail.com"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-strong hover:text-white"
+            >
+              <Mail size={16} aria-hidden="true" /> Send me an email
+            </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
