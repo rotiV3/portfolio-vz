@@ -51,7 +51,7 @@ export default function Portfolio() {
         </main>
 
         <footer className="relative border-t border-line py-8 text-center font-mono text-xs text-dim">
-          © {new Date().getFullYear()} Vitor Zezere · Zeration Ltd · Built with React, Three.js &amp; GSAP
+          © {new Date().getFullYear()} Vitor Zezere · Built with React, Three.js &amp; GSAP
         </footer>
       </div>
     </MotionConfig>

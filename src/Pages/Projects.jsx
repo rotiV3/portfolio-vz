@@ -20,7 +20,7 @@ const projects = [
   {
     title: 'Portfolio VZ',
     description:
-      'This site: a React/Vite portfolio with a lightweight Three.js hero, GSAP scroll motion and Tailwind styling.',
+      'This portfolio — a React/Vite site with a scroll-driven 3D server cluster, matrix rain, and animated sections.',
     tech: ['React', 'Three.js', 'GSAP', 'Tailwind'],
     links: [{ kind: 'source', href: 'https://github.com/rotiV3/portfolio-vz' }],
   },
@@ -88,9 +88,9 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           index="02"
-          label="Projects"
-          title="Selected work"
-          intro="A desktop app, an enterprise web app and this site: C#/.NET on the back end, React where it counts."
+          label="— Server door opening —"
+          title="My Projects"
+          intro="Each blade slot — one project."
         />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (

@@ -14,9 +14,9 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           index="03"
-          label="Contact"
-          title="Let's build something."
-          intro="Have a project in mind, or want to talk through an idea? Zeration Ltd takes on custom web and desktop apps, e-commerce and AI integration work. Drop me a line."
+          label="— Side panel open —"
+          title="Get In Touch"
+          intro="I'm always open to new opportunities and collaborations. Let's build something amazing."
         />
 
         <div className="grid gap-6 lg:grid-cols-5">
@@ -50,9 +50,9 @@ export function Contact() {
             className="flex flex-col justify-between rounded-2xl border border-accent/25 bg-accent/[0.04] p-7 lg:col-span-2"
           >
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Zeration Ltd</p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Reach out</p>
               <p className="mt-3 leading-relaxed text-fg/85">
-                Tell me what you're trying to build and I'll get back to you.
+                I'm always open to new opportunities and collaborations.
               </p>
             </div>
             <a
