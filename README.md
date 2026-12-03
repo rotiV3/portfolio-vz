@@ -1,16 +1,22 @@
-# React + Vite
+# portfolio-vz
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Vitor Zezere — software engineer and founder of Zeration Ltd.
+Single-page, static site: React 19 + Vite (rolldown-vite) + Tailwind v4 + motion + GSAP + Three.js.
 
-Currently, two official plugins are available:
+## Develop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:51600
+npm run lint
+npm run build    # outputs static files to dist/
+npm run preview
+```
 
-## React Compiler
+## Notes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Deploys as a static `dist/` folder (no backend, no env vars).
+- The hero's 3D server rack (`src/Components/ServerScene.jsx`) is lazy-loaded after first
+  paint, skipped on phones and Save-Data connections, renders at ~30fps and pauses when
+  off-screen. Everything else is plain CSS/React.
+- Theme tokens (colors, fonts) live in the `@theme` block in `src/index.css`.
