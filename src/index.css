@@ -64,6 +64,12 @@ body {
   background: radial-gradient(ellipse 60% 50% at 75% 20%, rgb(139 157 255 / 0.14), transparent 70%);
 }
 
+/* Fade the hero motion video into the page background at the edges/bottom. */
+.hero-motion {
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 80%);
+}
+
 /* Cheap off-screen skipping for the long content sections */
 .section-visibility {
   content-visibility: auto;

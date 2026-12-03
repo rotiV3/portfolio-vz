@@ -5,6 +5,7 @@ import { Home } from './Pages/Home';
 import { About } from './Pages/About';
 import { Projects } from './Pages/Projects';
 import { Contact } from './Pages/Contact';
+import { HeroMotion } from './Components/HeroMotion';
 
 // Three.js + GSAP are only needed for the hero visual; load them after first paint.
 const ServerScene = lazy(() => import('./Components/ServerScene'));
@@ -30,6 +31,7 @@ export default function Portfolio() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-ink text-fg">
+        <HeroMotion />
         <div className="backdrop-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden="true" />
         <div className="backdrop-glow pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden="true" />
 
