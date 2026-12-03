@@ -126,9 +126,11 @@ export default function ServerScene() {
     });
 
     // ── Sizing (observe the host, not the window) ─────────────────────────
+    let fit = 1; // pull the camera back on narrow/portrait hosts so the rack never clips
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = host;
       if (!w || !h) return;
+      fit = Math.max(1, 0.7 / (w / h));
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -147,7 +149,7 @@ export default function ServerScene() {
       const sway = reduced ? 0 : Math.sin(t * 0.5) * 0.04;
       rack.rotation.y = pose.rotY + sway;
       rack.rotation.x = pose.rotX;
-      camera.position.z = pose.camZ;
+      camera.position.z = pose.camZ * fit;
       camera.lookAt(0, 0, 0);
 
       if (!reduced) {
