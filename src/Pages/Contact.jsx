@@ -10,8 +10,8 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="section-visibility relative px-6 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="contact" className="section-visibility relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           index="03"
           label="Contact"

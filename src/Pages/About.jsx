@@ -51,8 +51,8 @@ function SkillBar({ name, level, index }) {
 
 export function About() {
   return (
-    <section id="about" className="section-visibility relative px-6 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="about" className="section-visibility relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading index="01" label="About" title="Engineer by trade, founder by choice." />
 
         <div className="grid gap-6 lg:grid-cols-5">

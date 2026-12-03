@@ -44,7 +44,7 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-ink/80 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
+        open ? 'bg-ink/95 backdrop-blur-md border-b border-line' : scrolled ? 'bg-ink/80 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Primary">
