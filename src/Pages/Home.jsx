@@ -1,115 +1,63 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
+import { ArrowRight, MapPin } from 'lucide-react';
 
-export function Home() {
-  const ref = useRef(null);
+const fade = (delay) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
-  // Typed text effect
-  useEffect(() => {
-    const words = ['Developer', 'Problem Solver', 'C# Engineer', 'Builder'];
-    let wi = 0, ci = 0, deleting = false;
-    const el = ref.current;
-    if (!el) return;
-
-    const tick = () => {
-      const word = words[wi % words.length];
-      el.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ++ci);
-
-      if (!deleting && ci === word.length) {
-        deleting = true;
-        setTimeout(tick, 1400);
-        return;
-      }
-      if (deleting && ci === 0) {
-        deleting = false;
-        wi++;
-      }
-      setTimeout(tick, deleting ? 55 : 90);
-    };
-    tick();
-  }, []);
-
+export function Home({ visual }) {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center text-white overflow-hidden"
-      style={{ zIndex: 10 }}
-    >
-      <div className="text-center px-6 max-w-3xl">
-        <motion.p
-          className="text-red-500 uppercase tracking-[0.3em] text-sm mb-4 font-mono"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-        >
-          Portfolio
-        </motion.p>
+    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
+      {/* Decorative 3D rack: faded behind the text on tablets, beside it on desktop (not loaded on phones) */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-50 lg:w-1/2 lg:opacity-100">
+        {visual}
+      </div>
 
-        <motion.h1
-          className="text-6xl md:text-8xl font-black mb-4 leading-none"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.9 }}
-        >
-          Hi, I'm{' '}
-          <span className="text-red-600 drop-shadow-[0_0_30px_rgba(220,38,38,0.6)]">
-            Vitor
-          </span>
-        </motion.h1>
-
-        <motion.div
-          className="text-2xl md:text-3xl text-gray-300 mb-2 h-10 font-light"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-        >
-          <span ref={ref} className="text-white font-semibold" />
-          <span className="animate-pulse text-red-500">|</span>
-        </motion.div>
-
-        <motion.p
-          className="text-gray-500 text-sm mt-2 mb-10 font-mono"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.8 }}
-        >
-          Junior C# Developer · Gloucester, UK
-        </motion.p>
-
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.3, duration: 0.8 }}
-        >
-          <button
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(220,38,38,0.5)]"
+      <div className="relative mx-auto w-full max-w-6xl px-6 py-20">
+        <div className="max-w-2xl">
+          <motion.p
+            {...fade(0.05)}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-muted"
           >
-            View My Work
-          </button>
-          <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="border border-white/20 hover:border-red-500 text-white/80 hover:text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-red-500/10"
-          >
-            Let's Connect
-          </button>
-        </motion.div>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Founder, Zeration Ltd
+          </motion.p>
 
-        {/* Scroll hint */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-        >
-          <span className="text-xs uppercase tracking-widest font-mono">scroll</span>
-          <motion.div
-            className="w-px h-10 bg-gradient-to-b from-white/30 to-transparent"
-            animate={{ scaleY: [0, 1, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
-        </motion.div>
+          <motion.h1 {...fade(0.15)} className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Vitor Zezere
+          </motion.h1>
+
+          <motion.p {...fade(0.25)} className="mt-4 text-xl text-fg/90 sm:text-2xl">
+            Software engineer building bespoke web &amp; desktop software.
+          </motion.p>
+
+          <motion.p {...fade(0.35)} className="mt-5 max-w-xl leading-relaxed text-muted">
+            From backend .NET to modern React frontends, I design and build custom applications,
+            e-commerce and AI-powered automation through Zeration Ltd.
+          </motion.p>
+
+          <motion.p {...fade(0.4)} className="mt-6 flex items-center gap-1.5 font-mono text-xs text-dim">
+            <MapPin size={13} /> Gloucester, UK
+          </motion.p>
+
+          <motion.div {...fade(0.5)} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#projects"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-strong hover:text-white"
+            >
+              View my work
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-lg border border-line px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent/60 hover:bg-surface"
+            >
+              Get in touch
+            </a>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
